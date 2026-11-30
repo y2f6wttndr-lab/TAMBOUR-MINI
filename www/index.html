@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>TAMBOUR - Pad MIDI</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="midi-ios.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header avec onglets -->
+        <header class="lcd-header">
+            <div class="tabs">
+                <button class="tab active" data-tab="sequencer">SEQUENCER</button>
+                <button class="tab" data-tab="tracks">8 TRACKS</button>
+                <button class="tab" data-tab="settings">SETTINGS</button>
+            </div>
+            <div class="connection-badge" id="midi-badge">MIDIMITR IVD</div>
+        </header>
+
+        <!-- Contenu principal -->
+        <main class="lcd-content">
+            <!-- Onglet SEQUENCER (défaut) -->
+            <section class="tab-content active" id="tab-sequencer">
+                <div class="faders-column">
+                    <div class="fader-group">
+                        <label>VOL/AMP</label>
+                        <input type="range" min="0" max="127" value="100" class="fader-vertical" id="vol-fader" orient="vertical">
+                    </div>
+                    <div class="fader-group">
+                        <label>CUTOFF</label>
+                        <input type="range" min="0" max="127" value="80" class="fader-vertical" id="cutoff-fader" orient="vertical">
+                    </div>
+                </div>
+                
+                <div class="pad-grid-4x4" id="main-pads">
+                    <!-- 16 pads générés par JS -->
+                </div>
+            </section>
+
+            <!-- Onglet TRACKS -->
+            <section class="tab-content" id="tab-tracks">
+                <div class="tracks-list" id="tracks-list">
+                    <!-- 8 pistes générées par JS -->
+                </div>
+            </section>
+
+            <!-- Onglet SETTINGS -->
+            <section class="tab-content" id="tab-settings">
+                <div class="settings-panel">
+                    <div class="setting-row">
+                        <span class="setting-label">Entrée MIDI</span>
+                        <select id="midi-input-select"></select>
+                    </div>
+                    <div class="setting-row">
+                        <span class="setting-label">Sortie MIDI</span>
+                        <select id="midi-output-select"></select>
+                    </div>
+                    <div class="setting-row">
+                        <span class="setting-label">Canal</span>
+                        <input type="number" id="midi-channel" value="1" min="1" max="16">
+                    </div>
+                    <div class="setting-row">
+                        <span class="setting-label">Note départ</span>
+                        <input type="number" id="start-note" value="36" min="0" max="127">
+                    </div>
+                    <button class="btn-init" id="init-midi-btn">Activer MIDI</button>
+                </div>
+            </section>
+        </main>
+
+        <!-- Contrôles du bas -->
+        <footer class="controls-footer">
+            <div class="color-pads-row">
+                <button class="color-pad" data-color="blue" style="--pad-color: #2196F3;"></button>
+                <button class="color-pad" data-color="green" style="--pad-color: #4CAF50;"></button>
+                <button class="color-pad" data-color="orange" style="--pad-color: #FF9800;"></button>
+                <button class="color-pad" data-color="purple" style="--pad-color: #9C27B0;"></button>
+                <button class="color-pad" data-color="red" style="--pad-color: #F44336;"></button>
+            </div>
+            
+            <div class="function-buttons">
+                <button class="func-btn small">FUNC</button>
+                <button class="func-btn small">MODE</button>
+                <button class="func-btn small">CLEAR</button>
+                <button class="func-btn record">RECORD</button>
+                <button class="func-btn">YELLOW</button>
+                <button class="func-btn">BLUE</button>
+                <button class="func-btn">GREEN</button>
+            </div>
+
+            <div class="encoder-section">
+                <div class="encoder" id="selection-encoder">
+                    <div class="encoder-knob"></div>
+                    <button class="encoder-btn">ENTER</button>
+                </div>
+                <label>SELECTION</label>
+            </div>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
