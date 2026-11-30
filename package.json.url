@@ -1,2 +1,17 @@
-[InternetShortcut]
-URL=https://github.com/y2f6wttndr-lab/tambour-ios/blob/main/package.json
+{
+  "name": "tambour-ios",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Enveloppe iOS (Capacitor 8) de l'interface TAMBOUR, avec MIDI natif CoreMIDI",
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@capacitor/core": "^8.0.0",
+    "@capacitor/ios": "^8.0.0",
+    "@eugabrielsilva/capacitor-midi-device": "^8.0.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.0.0"
+  }
+}
