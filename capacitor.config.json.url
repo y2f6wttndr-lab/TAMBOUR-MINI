@@ -1,2 +1,10 @@
-[InternetShortcut]
-URL=https://github.com/y2f6wttndr-lab/tambour-ios/blob/main/capacitor.config.json
+{
+  "appId": "com.symphonikla.tambour",
+  "appName": "TAMBOUR",
+  "webDir": "www",
+  "ios": {
+    "contentInset": "never",
+    "scrollEnabled": false,
+    "backgroundColor": "#14110d"
+  }
+}
