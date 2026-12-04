@@ -1,0 +1,7 @@
+
+# copie faite à la compilation (outils/ios-preparer.sh)
+plugins/tambour-natif/LinkKit.xcframework/
+node_modules/
+/ios/
+/build/
+/out/
